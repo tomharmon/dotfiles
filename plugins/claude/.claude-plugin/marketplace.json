@@ -1,0 +1,15 @@
+{
+  "name": "tom-dotfiles",
+  "owner": { "name": "Tom Harmon" },
+  "plugins": [
+    {
+      "name": "chrome-devtools-mcp",
+      "description": "Native Chrome DevTools MCP integration, pinned to the audited installation",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp.git",
+        "sha": "a878bcad39584337e055778353246820deafa7c0"
+      }
+    }
+  ]
+}

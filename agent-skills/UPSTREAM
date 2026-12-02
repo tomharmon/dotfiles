@@ -1,0 +1,6 @@
+Imported from https://github.com/the-harmonious-simulation/agent-skills
+Commit: 15e973f651e14c305662e5c94826f4a717164dc7
+
+This directory is now the maintained source. The original repository is no
+longer required by consumers. Vendored skill provenance is recorded separately
+in vendor/mattpocock/UPSTREAM and vendor/sources.toml.

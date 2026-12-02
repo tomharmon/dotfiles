@@ -1,0 +1,11 @@
+.devenv/
+result
+result-*
+.cloudflare
+# Local caches left by the retired global AgentSync experiment.
+/plugins/agents/
+__pycache__/
+
+# Machine-local files that must never be published (see private/README.md).
+/private/*
+!/private/README.md

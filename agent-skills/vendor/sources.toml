@@ -1,0 +1,21 @@
+# Upstream skill collections copied into vendor/<name>/ by `just vendor-update`.
+# Never edit the copies: the next update replaces them. To change a vendored
+# skill, fork it into skills/ under a different name and exclude the original.
+
+[mattpocock]
+repo = "https://github.com/mattpocock/skills.git"
+ref = "main"
+# engineering and productivity are the promoted, daily-driver buckets.
+# in-progress, misc and deprecated are skipped on purpose.
+paths = ["skills/engineering", "skills/productivity"]
+# pr, prototype, teach: not wanted in any project.
+# ask-matt, wayfinder: forked as skills/which-skill and skills/wayfinding,
+# because they point at the skills excluded above (see README "Forked skills").
+exclude = ["pr", "prototype", "teach", "ask-matt", "wayfinder"]
+license = ["LICENSE"]
+
+[everystate]
+repo = "https://github.com/mattzcarey/everystate.git"
+ref = "main"
+paths = ["skills"]
+license = ["LICENSE"]

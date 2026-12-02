@@ -1,0 +1,20 @@
+{
+  "audited": "2026-11-14",
+  "neovim": { "inventory": "config/nvim/lazy-lock.json", "extras": "config/nvim/lazyvim.json" },
+  "herdr": { "inventory": "plugins/herdr.lock.json" },
+  "fish": { "inventory": "plugins/fish.json", "fisherInstalledPlugins": [], "hostManaged": ["Omarchy fzf.fish"] },
+  "agentsync": { "version": "1.53.1", "inventory": ".claude-plugin/marketplace.json", "scope": "Project-local only; no global skill installation" },
+  "claude": {
+    "portable": [],
+    "projectSkills": ["harmonious/shared", "harmonious/mattpocock"],
+    "native": [{ "name": "chrome-devtools-mcp", "version": "1.11.0", "revision": "a878bcad39584337e055778353246820deafa7c0" }],
+    "inventory": "plugins/claude/.claude-plugin/marketplace.json"
+  },
+  "vscode": { "hostManaged": [{ "id": "enkia.tokyo-night", "version": "1.1.2", "reason": "Omarchy theme integration" }], "personalExtensions": [] },
+  "cursor": { "installedExtensionsDirectory": false },
+  "zed": { "installedExtensionsDirectory": false },
+  "githubCli": { "installedExtensionsDirectory": false },
+  "obsidian": { "registeredVaults": false, "policy": "Vault plugins remain vault-owned; no vault content or credentials imported" },
+  "omarchyShell": { "userPlugins": [], "policy": "Host-owned, not duplicated by Nix" },
+  "codexApp": { "policy": "App-supplied plugins stay app-managed; shared skills are installed only in projects, never by Home Manager" }
+}

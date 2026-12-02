@@ -1,0 +1,84 @@
+# Home Manager owns this file. Change the dotfiles source, not the remembered
+# approvals UI. Prefix rules do not inspect subprocesses of approved tools.
+
+prefix_rule(
+    pattern = [["pwd", "ls", "eza", "cat", "head", "tail", "wc", "stat", "readlink", "realpath", "basename", "dirname", "du", "df", "dust", "tokei", "uname", "hostname", "whoami", "id", "file"]],
+    decision = "allow",
+    justification = "Routine local inspection.",
+)
+
+prefix_rule(
+    pattern = ["git", ["status", "diff", "log", "show", "rev-parse", "ls-files", "ls-tree", "cat-file", "blame", "shortlog", "describe", "add", "clone", "fetch"]],
+    decision = "allow",
+    justification = "Common repository inspection and local development.",
+)
+
+# Keep destructive/publication subcommands out of the development allowlist.
+# Unmatched prefixes fall back to the sandbox and approval policy. An allowed
+# prefix permits all later arguments, including flags and script/recipe names.
+prefix_rule(pattern = ["just"], decision = "allow", justification = "All project recipes are explicitly trusted, including their internal scripts.")
+prefix_rule(pattern = ["cargo", ["build", "check", "test", "clippy", "fmt", "doc", "bench", "run", "metadata", "tree", "expand", "nextest", "leptos", "make", "add", "remove", "update"]], decision = "allow")
+prefix_rule(pattern = ["devenv", ["build", "shell", "test", "up", "down", "info", "search", "allow", "revoke", "version", "tasks", "update"]], decision = "allow")
+prefix_rule(pattern = ["devenv", "--no-tui", ["build", "shell", "test", "up", "down", "info", "search", "allow", "revoke", "version", "tasks", "update"]], decision = "allow")
+prefix_rule(pattern = ["devenv", "machines", ["info", "check", "status"]], decision = "allow")
+prefix_rule(pattern = ["nix", ["build", "develop", "eval", "run", "shell", "repl", "flake", "fmt", "path-info", "hash", "search"]], decision = "allow")
+prefix_rule(pattern = ["nix", "--extra-experimental-features", ["nix-command", "nix-command flakes"], ["build", "develop", "eval", "run", "shell", "flake", "fmt", "path-info", "hash", "search"]], decision = "allow")
+prefix_rule(pattern = ["nix-store", "--query"], decision = "allow")
+prefix_rule(pattern = ["pnpm", ["run", "exec", "test", "build", "lint", "dev", "format", "typecheck", "check", "why", "list"]], decision = "allow")
+prefix_rule(pattern = ["pnpm", ["-r", "--recursive"], ["run", "test", "build", "lint", "dev", "format", "typecheck", "check"]], decision = "allow")
+prefix_rule(pattern = ["docker", ["ps", "info", "version", "images", "logs", "inspect", "stats", "top", "events", "port", "build", "run", "exec", "pull", "tag", "create", "start"]], decision = "allow")
+prefix_rule(pattern = ["docker", "compose", ["build", "up", "ps", "logs", "config", "version", "images", "pull", "run", "exec", "create", "start", "ls"]], decision = "allow")
+prefix_rule(pattern = ["docker", "buildx", ["build", "bake", "ls", "inspect", "version"]], decision = "allow")
+prefix_rule(pattern = ["docker", "context", ["ls", "show", "inspect"]], decision = "allow")
+
+prefix_rule(
+    pattern = ["gh", ["pr", "issue"], ["view", "list", "status", "checks", "diff"]],
+    decision = "allow",
+)
+prefix_rule(pattern = ["gh", "repo", "view"], decision = "allow")
+prefix_rule(pattern = ["systemctl", "--user", ["status", "show", "is-active", "is-enabled"]], decision = "allow")
+
+# Explicit prompts reach Auto-review even for operations inside the sandbox.
+prefix_rule(
+    pattern = [["bash", "sh", "zsh", "fish", "dash", "ksh", "python", "python2", "python3", "python3.11", "python3.12", "python3.13", "python3.14", "pypy", "pypy3", "node", "deno", "bun", "ruby", "perl", "lua", "luajit", "php"]],
+    decision = "prompt",
+    justification = "Review direct script/interpreter execution.",
+    match = ["bash scripts/setup.bash", "python3 -c 'print(1)'", "node script.js"],
+)
+prefix_rule(
+    pattern = [["rm", "rmdir", "unlink", "shred", "dd", "mkfs", "wipefs"]],
+    decision = "prompt",
+    justification = "Review deletion, overwriting, and disk operations.",
+    match = ["rm -rf target", "rm file.txt", "rmdir empty-directory"],
+)
+prefix_rule(
+    pattern = [["sudo", "doas", "pkexec", "env", "xargs", "find", "awk", "gawk", "sed", "eval", "exec", "source", "command", "busybox", "npm", "npx", "uv"]],
+    decision = "prompt",
+    justification = "Privilege changes and wrappers can execute additional commands.",
+)
+prefix_rule(
+    pattern = [["curl", "wget", "xh", "ssh", "scp", "rsync", "op", "gpg", "ssh-keygen", "omarchy", "pacman", "yay", "paru", "brew", "nix-env", "rustup"]],
+    decision = "prompt",
+    justification = "Review credential access, network transfers, and host/package changes.",
+)
+
+# More restrictive decisions also override any overlapping remembered approvals.
+prefix_rule(
+    pattern = ["git", ["commit", "branch", "push", "pull", "reset", "clean", "restore", "rebase", "checkout", "config", "filter-branch", "filter-repo"]],
+    decision = "prompt",
+    justification = "Review publishing, history rewrites, discards, and repository configuration.",
+)
+prefix_rule(pattern = ["git", "remote"], decision = "prompt")
+prefix_rule(pattern = ["gh", ["auth", "api", "secret", "variable", "release"]], decision = "prompt")
+prefix_rule(pattern = ["gh", "pr", ["create", "merge", "close", "edit", "review"]], decision = "prompt")
+prefix_rule(pattern = ["gh", "issue", ["create", "close", "edit", "delete"]], decision = "prompt")
+prefix_rule(pattern = ["cargo", ["publish", "login", "logout", "owner", "install", "uninstall", "clean"]], decision = "prompt")
+prefix_rule(pattern = ["pnpm", ["install", "i", "add", "remove", "update", "publish", "dlx", "-g", "--global"]], decision = "prompt")
+prefix_rule(pattern = ["nix", ["profile", "copy"]], decision = "prompt")
+prefix_rule(pattern = ["nix", "store", ["delete", "gc"]], decision = "prompt")
+prefix_rule(pattern = ["devenv", "machines", ["deploy", "apply", "install", "rollback"]], decision = "prompt")
+prefix_rule(pattern = ["devenv", "--no-tui", "machines", ["deploy", "apply", "install", "rollback"]], decision = "prompt")
+prefix_rule(pattern = ["docker", ["rm", "rmi", "prune", "kill", "stop", "restart"]], decision = "prompt")
+prefix_rule(pattern = ["docker", "system", "prune"], decision = "prompt")
+prefix_rule(pattern = ["docker", ["container", "image", "volume", "network"], ["rm", "prune"]], decision = "prompt")
+prefix_rule(pattern = ["docker", "compose", ["down", "rm", "kill", "stop", "restart"]], decision = "prompt")

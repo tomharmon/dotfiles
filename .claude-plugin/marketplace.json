@@ -1,0 +1,21 @@
+{
+  "name": "harmonious-agent-skills",
+  "owner": { "name": "Tom Harmon" },
+  "plugins": [
+    {
+      "name": "shared",
+      "source": "./agent-skills",
+      "description": "Shared engineering skills and opt-in MCP servers."
+    },
+    {
+      "name": "mattpocock",
+      "source": "./agent-skills/vendor/mattpocock",
+      "description": "Vendored Matt Pocock skills with the repository's exclusions applied."
+    },
+    {
+      "name": "everystate",
+      "source": "./agent-skills/vendor/everystate",
+      "description": "Vendored everystate formal-verification skill (TLA+ model checking)."
+    }
+  ]
+}
