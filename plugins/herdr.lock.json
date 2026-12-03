@@ -2,12 +2,6 @@
   "version": 1,
   "plugins": [
     {
-      "id": "persiyanov.reviewr",
-      "source": "persiyanov/herdr-reviewr",
-      "revision": "bb71050caa5d3a0b1a414527783eb7a772447f9f",
-      "updateRef": "refs/heads/main"
-    },
-    {
       "id": "rjyo.window-title-sync",
       "source": "rjyo/herdr-window-title-sync",
       "revision": "b07f1140b7308d66487b2f4be546c0c7db065569",

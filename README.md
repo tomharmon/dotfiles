@@ -44,11 +44,10 @@ Claude Desktop, Ghostty, 1Password, Cursor, Visual Studio Code, Tailscale,
 Docker Desktop, Firefox, Google Chrome, Zed, Figma, Signal, Herdr, and
 [Hex](https://github.com/anomalyco/hex) for local voice dictation. The
 Herdr terminal CLI is installed through Nix on both platforms.
-The checked-in inventory pins the Herdr plugins
-[`persiyanov/herdr-reviewr`](https://github.com/persiyanov/herdr-reviewr) and
+The checked-in inventory pins the Herdr plugin
 [`rjyo/herdr-window-title-sync`](https://github.com/rjyo/herdr-window-title-sync)
 in `plugins/herdr.lock.json`. After deployment, run
-`dotfiles-herdr-plugins reconcile` to install or restore those pins, and
+`dotfiles-herdr-plugins reconcile` to install or restore that pin, and
 `dotfiles-herdr-plugins check` to detect drift. Upgrades are explicit:
 `dotfiles-herdr-plugins upgrade /path/to/dotfiles` updates the checkout's lock;
 review and deploy it, then reconcile. Local plugin configuration is preserved.
@@ -441,8 +440,8 @@ and start or resume Codex there.
 The checked-in [main-paddock layout](config/herdr-app/main-paddock.json) uses
 [Paddock](https://github.com/tomharmon/herdr-paddock) for Spaces,
 Herdr's built-in Files mod, and
-[Herdr Annotator](https://github.com/jakub-tucek/herdr-annotator) for Changes
-and the full-review button. It leaves the shipped `main` layout unchanged.
+[Herdr Reviewer](https://github.com/tomharmon/herdr-reviewer) for Changes
+and diff review. It leaves the shipped `main` layout unchanged.
 
 On a fresh Herdr App installation, open Herdr once to initialize its stock
 mods. With Git, Rust, Python 3, `herdr-app`, and `hc` available, run from the
@@ -461,9 +460,9 @@ fi
 herdr-app check "$app_home/mods/paddock"
 
 cp -n config/herdr-app/main-paddock.json "$app_home/layouts/"
-git clone https://github.com/jakub-tucek/herdr-annotator.git "$HOME/code/herdr-annotator"
-git -C "$HOME/code/herdr-annotator" switch --detach 0dd54d41a8d634c876727aafcbf6ff9cb2487deb
-(cd "$HOME/code/herdr-annotator" && python3 scripts/install.py --layout main-paddock)
+git clone https://github.com/tomharmon/herdr-reviewer.git "$HOME/code/herdr-reviewer"
+git -C "$HOME/code/herdr-reviewer" switch --detach 697fb1a41dc4b18863e5f98afbc302db9e2deab3
+"$HOME/code/herdr-reviewer/scripts/install.sh" --no-layout
 herdr-app do layout.switch '{"name":"main-paddock"}'
 ```
 
@@ -471,7 +470,7 @@ If either toolbar button is missing, run `herdr-app do app.welcome`, go to
 **Choose your panels**, and enable **Files** and **Changes**. Herdr stores
 that preference locally; do not copy or commit `shared.json`.
 
-Keep the Annotator checkout for its updater. Optional Paddock sub-agent hooks
+Keep the Reviewer checkout and rerun its `scripts/install.sh --no-layout` after updates. Optional Paddock sub-agent hooks
 are not enabled. These desktop mods are separate from the Home Manager-managed
 Herdr CLI plugins. The layout in dotfiles is a template, not a symlink into
 Herdr's writable config.

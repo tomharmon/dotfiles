@@ -54,7 +54,7 @@
         {
           "id": "tabs",
           "type": "block",
-          "content": {"mod": "annotator-tabs"},
+          "content": {"mod": "tabs-reviewer"},
           "size": {"px": 42},
           "window_drag": true
         },
@@ -79,11 +79,6 @@
                       "id": "files",
                       "type": "block",
                       "content": {"mod": "files"}
-                    },
-                    {
-                      "id": "changes",
-                      "type": "block",
-                      "content": {"mod": "annotator"}
                     }
                   ],
                   "active": "files"

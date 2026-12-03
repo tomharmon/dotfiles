@@ -39,9 +39,9 @@ pkgs.runCommand "dotfiles-herdr-plugins-check" {
   if bash ${../scripts/herdr-plugins.bash} check; then exit 1; fi
   test ! -s "$calls"
   bash ${../scripts/herdr-plugins.bash} reconcile
-  test "$(wc -l < "$calls")" = 2
+  test "$(wc -l < "$calls")" = 1
   bash ${../scripts/herdr-plugins.bash} reconcile
-  test "$(wc -l < "$calls")" = 2
+  test "$(wc -l < "$calls")" = 1
 
   # Existing-machine revisions and mutable plugin settings are separate concerns.
   jq '.result.plugins[0].enabled = false | .result.plugins[0].source.resolved_commit = "old" |
@@ -52,7 +52,7 @@ pkgs.runCommand "dotfiles-herdr-plugins-check" {
   bash ${../scripts/herdr-plugins.bash} reconcile
   bash ${../scripts/herdr-plugins.bash} check
   jq -e '.result.plugins | any(.plugin_id == "local.extra")' "$installed"
-  jq -e '.result.plugins | any(.plugin_id == "persiyanov.reviewr" and .enabled == false)' "$installed"
+  jq -e '.result.plugins | any(.plugin_id == "rjyo.window-title-sync" and .enabled == false)' "$installed"
   cmp "$TMPDIR/settings.before" "$TMPDIR/settings.toml"
 
   jq '.result.plugins[0].source.kind = "local"' "$installed" > "$TMPDIR/local"
