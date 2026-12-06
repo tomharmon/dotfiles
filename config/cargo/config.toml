@@ -1,3 +1,6 @@
-[build]
-# Resolved from PATH so Homebrew and Nix installs both work across upgrades.
-rustc-wrapper = "kache"
+# Fast parallel linking on Linux dev machines (matches CI).
+# `mbx` wraps `cargo` via the managed shim on PATH; leave `build.rustc-wrapper`
+# unset so `mbx` never defers to an older wrapper.
+[target.x86_64-unknown-linux-gnu]
+linker = "clang"
+rustflags = ["-C", "link-arg=-fuse-ld=mold"]

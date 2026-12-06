@@ -42,8 +42,6 @@ in
     hash = "sha256-ZAtRZtgwGlHAirz+y7QiSESCLKHGnjjqMEQ95eKfXho=";
   };
 
-  kache = pkgs.callPackage ./kache.nix { };
-
   omnidiff = crate {
     pname = "omnidiff";
     version = "0.6.0";
