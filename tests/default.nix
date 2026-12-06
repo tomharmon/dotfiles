@@ -19,7 +19,7 @@ in
   plugins = import ./plugins-home.nix args;
   codex = import ./codex-home.nix args;
   claude = import ./claude-home.nix args;
-  kache = import ./kache.nix { inherit pkgs; };
+  mbx = import ./mbx.nix { inherit pkgs; };
   linear = import ./linear-cli.nix { inherit pkgs; };
   earshot = import ./earshot.nix { inherit pkgs; };
   openvector = import ./openvector.nix { inherit pkgs; };

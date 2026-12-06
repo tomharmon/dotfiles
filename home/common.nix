@@ -1,19 +1,20 @@
 { lib, pkgs, ... }:
 let
   cargoPackages = import ./cargo-packages.nix { inherit pkgs; };
+  mbx = pkgs.callPackage ./mbx.nix { };
 in
 {
   imports = [ ./fish.nix ./git.nix ./tools.nix ./ssh.nix ./plugins.nix ./codex.nix ./claude.nix ];
 
   home.stateVersion = "26.05";
 
-  home.sessionVariables.KACHE_MAX_SIZE = "150GB";
-
   xdg.enable = true;
   xdg.configFile = {
-    "kache/config.toml".text = ''
-      [cache]
-      local_max_size = "150GB"
+    "mbx/config.toml".text = ''
+      incremental = true
+
+      [gc]
+      max_total_size = "150GiB"
     '';
     "fish/functions/copen.fish".source = ../config/fish/functions/copen.fish;
     "fish/functions/obswiki.fish".source = ../config/fish/functions/obswiki.fish;
@@ -22,6 +23,16 @@ in
     "nvim" = {
       source = ../config/nvim;
     };
+  };
+  xdg.dataFile."mbx/bin/cargo" = {
+    executable = true;
+    text = ''
+      #!/bin/sh
+      MBX_CARGO_SHIM_MODE=1
+      MBX_CARGO_SHIM_PATH="$0"
+      export MBX_CARGO_SHIM_MODE MBX_CARGO_SHIM_PATH
+      exec ${mbx}/bin/mbx "$@"
+    '';
   };
 
   home.file.".vimrc".source = ../config/.vimrc;
@@ -103,7 +114,11 @@ in
   ]) ++ builtins.attrValues cargoPackages ++ [
     (pkgs.callPackage ./earshot.nix { })
     (pkgs.callPackage ./linear-cli.nix { })
+    mbx
     (pkgs.callPackage ./openvector.nix { })
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+    pkgs.clang
+    pkgs.mold
   ];
 
 }

@@ -18,6 +18,7 @@ in
       fish_add_path --path --append "$HOME/.cargo/bin" "$HOME/.local/bin" "$HOME/.docker/bin" "$HOME/.lmstudio/bin"
       if not set -q DEVENV_PROFILE
           fish_add_path --path --prepend ${lib.escapeShellArg "${config.home.profileDirectory}/bin"}
+          fish_add_path --path --prepend "$HOME/.local/share/mbx/bin"
       end
     '';
     interactiveShellInit =

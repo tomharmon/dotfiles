@@ -200,32 +200,28 @@ machine. The nix-direnv integration is disabled so devenv retains native
 auto-activation. Do not also install direnv through the host package manager or
 add a second hook in `fish/conf.d`.
 
-### Kache
+### Mr. Boxington (`mbx`)
 
-Home Manager pins Kache 2.5.0 in `home/kache.nix` and installs both `kache`
-and its matching `kache-engine`, plus shell completions. Cargo retains
-`build.rustc-wrapper = "kache"`; the local cache budget remains 150 GB.
-Rustup continues to own the Rust toolchain. Do not run `cargo install kache`
-or `kache init` over the managed installation and Cargo configuration.
-The daemon starts on demand, as before; no login service is installed. Native
-compiler shims are packaged separately but are not added to the global PATH.
+Home Manager pins `mbx` 2.0.1 in `home/mbx.nix` (with shell completions) and
+installs a managed `cargo` shim at `~/.local/share/mbx/bin/cargo`, prepended to
+Fish's `PATH` outside devenv shells. `~/.config/mbx/config.toml` enables
+`incremental = true` with a `150GiB` total budget (`[gc].max_total_size`).
+`~/.cargo/config.toml` leaves `build.rustc-wrapper` unset so `mbx` manages
+caching directly, and configures `clang` + `mold` on `x86_64-unknown-linux-gnu`.
+Rustup continues to own the Rust toolchain; do not run `mbx setup` over the
+managed shim.
 
-Finish active compiler builds before deploying the machine role. After
-activation, restart the daemon with the managed executable and verify the migration:
+After migrating from Kache, stop any old daemon and verify `mbx`:
 
 ```sh
-~/.nix-profile/bin/kache --version
-~/.nix-profile/bin/kache daemon restart
-~/.nix-profile/bin/kache doctor
-~/.nix-profile/bin/kache doctor --probe
+kache daemon stop 2>/dev/null || true
+command -v cargo
+mbx --version
+mbx doctor
 ```
 
-Keep the existing cache. Kache migrates its index; older managed incremental
-state starts cold without requiring a cache deletion. See the upstream
-[v2 upgrade guide](https://ninja.kunobi.com/docs/kache/getting-started/upgrade-v2).
-Open a new Fish session after activation so the managed profile takes precedence
-over any older Homebrew or Cargo installation. `tests/kache.nix` checks the
-paired binaries, completions, compiler shims, and retained configuration.
+`tests/mbx.nix` checks the pinned `mbx` binary, shell completions, config,
+Cargo linker settings, and (on Linux) `mold`/`clang`.
 
 ### Fish ownership
 
@@ -618,7 +614,7 @@ The isolated tests use the same Nixpkgs and Home Manager revisions as
 `devenv.lock`, without activating any live configuration:
 
 ```sh
-nix --extra-experimental-features 'nix-command flakes' build --impure --no-link --file tests/default.nix fish omarchy ownership docker herdr plugins codex claude kache earshot
+nix --extra-experimental-features 'nix-command flakes' build --impure --no-link --file tests/default.nix fish omarchy ownership docker herdr plugins codex claude mbx earshot
 ```
 
 The ownership test checks that generic Linux has no Omarchy adapters, Omarchy
