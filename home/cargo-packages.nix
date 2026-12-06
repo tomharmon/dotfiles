@@ -31,23 +31,23 @@ in
   # Shells out to the project's own `cargo` and `rust-analyzer` at runtime.
   deslop-please = crate {
     pname = "deslop-please";
-    version = "0.1.3";
-    hash = "sha256-SjwhEQ1EyUr9X3oFm8nFGHWOzlY3YL3DbpjsHQ45P9A=";
+    version = "0.2.0";
+    hash = "sha256-I6dGDtTBbVDlS8mfS86jVBXkXRk3KKfEsWKPOSlc5eY=";
   };
 
   # TLA+ model checker (TLC-compatible, no Java). Its skill is vendored in agent-skills/.
   everystate = crate {
     pname = "everystate";
-    version = "0.4.1";
-    hash = "sha256-st/+FbWQzedgrvg93R2j7RkDrW71DUWvFj6PS2EBoDc=";
+    version = "0.4.6";
+    hash = "sha256-ZAtRZtgwGlHAirz+y7QiSESCLKHGnjjqMEQ95eKfXho=";
   };
 
   kache = pkgs.callPackage ./kache.nix { };
 
   omnidiff = crate {
     pname = "omnidiff";
-    version = "0.5.0";
-    hash = "sha256-3k0ea65UrPyBLSzG7m7mcK8FZJH2CYJ+qF78QMYRIko=";
+    version = "0.6.0";
+    hash = "sha256-zzmGwSvwZiLaXjVTlRpRY8+4HVG0jqVAouyNfzmfYE8=";
     nativeBuildInputs = [ pkgs.pkg-config ];
     buildInputs = [ pkgs.oniguruma ];
   };

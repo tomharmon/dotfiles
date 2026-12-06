@@ -55,7 +55,7 @@ pkgs.runCommand "dotfiles-herdr-plugins-check" {
   jq -e '.result.plugins | any(.plugin_id == "rjyo.window-title-sync" and .enabled == false)' "$installed"
   cmp "$TMPDIR/settings.before" "$TMPDIR/settings.toml"
 
-  jq '.result.plugins[0].source.kind = "local"' "$installed" > "$TMPDIR/local"
+  jq '(.result.plugins[] | select(.plugin_id == "rjyo.window-title-sync") | .source.kind) = "local"' "$installed" > "$TMPDIR/local"
   mv "$TMPDIR/local" "$installed"
   cp "$installed" "$TMPDIR/local.before"
   if bash ${../scripts/herdr-plugins.bash} reconcile; then exit 1; fi

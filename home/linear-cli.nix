@@ -3,18 +3,18 @@ let
   targets = {
     x86_64-linux = {
       target = "x86_64-unknown-linux-gnu";
-      hash = "sha256:bf7712097ce6a01e8a379de8357eca66d5748050201d336ba787b6ad3687f3e7";
+      hash = "sha256-4Yk5Qp5X3potjPX0UKOEq6At8mT+lLfk2YFISv0hgDI=";
     };
     aarch64-darwin = {
       target = "aarch64-apple-darwin";
-      hash = "sha256:bba81cf3ce19f3486f1ada52cf9841a8d749fca716338ea684e6b3b08a706954";
+      hash = "sha256-gGZYMRSl+YoUOV76jSvOAev17of9X4F9odIvSjcpuzU=";
     };
   };
   platform = targets.${stdenv.hostPlatform.system};
 in
 stdenv.mkDerivation rec {
   pname = "linear-cli";
-  version = "3.1.0";
+  version = "4.0.0";
 
   src = fetchurl {
     url = "https://github.com/schpet/linear-cli/releases/download/v${version}/linear-${platform.target}.tar.xz";

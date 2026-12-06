@@ -3,7 +3,7 @@
   "neovim": { "inventory": "config/nvim/lazy-lock.json", "extras": "config/nvim/lazyvim.json" },
   "herdr": { "inventory": "plugins/herdr.lock.json" },
   "fish": { "inventory": "plugins/fish.json", "fisherInstalledPlugins": [], "hostManaged": ["Omarchy fzf.fish"] },
-  "agentsync": { "version": "1.53.1", "inventory": ".claude-plugin/marketplace.json", "scope": "Project-local only; no global skill installation" },
+  "agentsync": { "version": "1.53.2", "inventory": ".claude-plugin/marketplace.json", "scope": "Project-local only; no global skill installation" },
   "claude": {
     "portable": [],
     "projectSkills": ["harmonious/shared", "harmonious/mattpocock"],

@@ -158,12 +158,12 @@ The official Cloudflare CLI (`cf`, also available as `cloudflare`) is installed
 on both platforms. Sign in with `cf auth login`; credentials stay machine-local.
 
 The [Linear CLI](https://github.com/schpet/linear-cli) (`linear`) is pinned to
-3.1.0 in `home/linear-cli.nix` using hash-checked upstream binaries on both
+4.0.0 in `home/linear-cli.nix` using hash-checked upstream binaries on both
 platforms. Run `linear auth login`, then `linear config` inside each project.
 API keys and workspace settings stay machine-local.
 
 The [OpenVector](https://github.com/Microck/openvector) CLI (`openvector`) is
-pinned to 0.1.5 in `home/openvector.nix`, using the hash-checked native binary
+pinned to 0.1.8 in `home/openvector.nix`, using the hash-checked native binary
 from the npm package. The desktop app has no Homebrew cask; download its DMG
 from GitHub releases if needed.
 
@@ -202,7 +202,7 @@ add a second hook in `fish/conf.d`.
 
 ### Kache
 
-Home Manager pins Kache 2.2.0 in `home/kache.nix` and installs both `kache`
+Home Manager pins Kache 2.5.0 in `home/kache.nix` and installs both `kache`
 and its matching `kache-engine`, plus shell completions. Cargo retains
 `build.rustc-wrapper = "kache"`; the local cache budget remains 150 GB.
 Rustup continues to own the Rust toolchain. Do not run `cargo install kache`
@@ -512,7 +512,7 @@ documentation.
 ## Neovim configuration
 
 The checked-in Neovim settings retain the migrated Mac setup. The plugin
-snapshot was refreshed with Lazy's updater on November 20, 2026, retaining
+snapshot was refreshed with Lazy's updater on December 5, 2026, retaining
 the branch choices required by current LazyVim.
 The scratch file `foo` is intentionally excluded. Editor extensions for VS Code
 are not managed by this repository.
@@ -545,7 +545,7 @@ nvim --headless -u NONE -i NONE -l tests/neovim-state.lua
 The shared CLI inventory lives in `home/common.nix`. It includes the retained
 Cargo tools available from Nixpkgs; `xan` replaces the removed `xsv` package,
 and `eza` replaces `exa`. Rust tools unavailable or too old in the pinned Nixpkgs,
-including OmniDiff 0.5.0, are pinned in
+including OmniDiff 0.6.0, are pinned in
 `home/cargo-packages.nix`, using their upstream lockfiles. No Cargo
 install script runs during activation. After deployment, run `rustup default
 stable` if you need a Rust toolchain.
@@ -560,14 +560,15 @@ Homebrew casks use current metadata when run,
 so they are less reproducible than Nix packages. Devenv Machines are still
 [experimental](https://devenv.sh/machines/).
 
-The November 20, 2026 refresh updates all Nix inputs, Codex to 0.170.0,
-Claude Code to 2.1.329, Kache to 2.2.0, and the available CLI/plugin updates.
+The December 5, 2026 refresh updates all Nix inputs, Codex to 0.172.0,
+Claude Code to 2.1.337, Kache to 2.5.0, Linear CLI to 4.0.0, and the available
+CLI/plugin updates.
 See [the refresh inventory](docs/software-updates.md) for version changes,
 already-current pins, and software updated outside Home Manager.
 `home/claude-code.nix` uses the upstream Claude Code release manifest ahead of
 Nixpkgs, retaining Nixpkgs' wrappers and deferring to its package once it catches
-up. OmniDiff 0.5.0, Fisher 4.4.8, and the other custom Rust source pins
-were already current. Node.js remains 26.13.1 (`nodejs_latest`). Other
+up. Fisher 4.4.8 and the libninja and rusty-script source pins
+were already current. Node.js is 26.14.0 (`nodejs_latest`). Other
 Nix-managed tools use the versions available in the locked Nixpkgs revision,
 which can lag upstream releases. Updating these files does not activate a
 Home Manager generation, upgrade Homebrew apps, or update another machine.

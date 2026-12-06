@@ -8,12 +8,12 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "openvector";
-  version = "0.1.5";
+  version = "0.1.8";
 
   # The npm package bundles the standalone native CLI; only that binary is used.
   src = fetchurl {
     url = "https://registry.npmjs.org/openvector/-/openvector-${version}.tgz";
-    hash = "sha512-A4q5PuE3oeAZZV7CSlfTElpP06jW9yA/WnfpEzbhjEB+AONoPsvZX0k5RnWBElWglXj1T0pTqddmrchFwkNupw==";
+    hash = "sha512-5rnkQwRp75tPGU01znbR7A5wPAiT6J3cUwQQru333nhLu/O/s8XTqPY1i5sNWOye7Dsu7unUee7gHkVH0E81lg==";
   };
   sourceRoot = "package";
 

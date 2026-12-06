@@ -34,7 +34,7 @@ pkgs.runCommand "dotfiles-plugin-managers-check" {
 } ''
   export PYTHONDONTWRITEBYTECODE=1
   test -x ${agentsync}/bin/agentsync
-  ${agentsync}/bin/agentsync --version | grep -F 1.53.1
+  ${agentsync}/bin/agentsync --version | grep -F 1.53.2
   test -x ${skillsCheck}/bin/dotfiles-skills-check
   python3 ${./skills-check.py} ${skillsCheck}/bin/dotfiles-skills-check
   mkdir -p source/.claude-plugin source/config source/tests
