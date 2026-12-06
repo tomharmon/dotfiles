@@ -21,6 +21,7 @@ upstream releases.
 | AgentSync | 1.53.1 | 1.53.2 | |
 | OpenVector | 0.1.5 | 0.1.8 | |
 | OmniDiff | 0.5.0 | 0.6.0 | |
+| Chrome DevTools MCP (Claude plugin) | 1.11.0 | 1.15.0 | Pinned to release commit `73a2583` in `plugins/claude/.claude-plugin/marketplace.json`; no breaking changes in the release notes. |
 | deslop-please | 0.1.3 | 0.2.0 | |
 | everystate | 0.4.1 | 0.4.6 | |
 
@@ -94,9 +95,6 @@ updated.
 
 ## Deliberately Not Bumped
 
-- **Chrome DevTools MCP plugin** (`plugins/claude/.claude-plugin/marketplace.json`)
-  stays at the audited 1.11.0 revision. Upstream is at 1.15.0; moving the pin
-  means re-auditing it.
 - **Vendored agent skills** (`agent-skills/vendor/`) were not refreshed.
   `python3 agent-skills/scripts/vendor.py` replaces them wholesale, so run it
   when you want to review that diff.

@@ -7,7 +7,7 @@
   "claude": {
     "portable": [],
     "projectSkills": ["harmonious/shared", "harmonious/mattpocock"],
-    "native": [{ "name": "chrome-devtools-mcp", "version": "1.11.0", "revision": "a878bcad39584337e055778353246820deafa7c0" }],
+    "native": [{ "name": "chrome-devtools-mcp", "version": "1.15.0", "revision": "73a2583e5c78860e73e3ec23f30a75463643a307" }],
     "inventory": "plugins/claude/.claude-plugin/marketplace.json"
   },
   "vscode": { "hostManaged": [{ "id": "enkia.tokyo-night", "version": "1.1.2", "reason": "Omarchy theme integration" }], "personalExtensions": [] },

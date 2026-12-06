@@ -4,11 +4,11 @@
   "plugins": [
     {
       "name": "chrome-devtools-mcp",
-      "description": "Native Chrome DevTools MCP integration, pinned to the audited installation",
+      "description": "Native Chrome DevTools MCP integration, pinned to a specific release commit",
       "source": {
         "source": "url",
         "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp.git",
-        "sha": "a878bcad39584337e055778353246820deafa7c0"
+        "sha": "73a2583e5c78860e73e3ec23f30a75463643a307"
       }
     }
   ]
