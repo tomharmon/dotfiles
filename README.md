@@ -508,8 +508,8 @@ documentation.
 ## Neovim configuration
 
 The checked-in Neovim settings retain the migrated Mac setup. The plugin
-snapshot was refreshed with Lazy's updater on December 5, 2026, retaining
-the branch choices required by current LazyVim.
+snapshot was refreshed with Lazy's updater on December 5, 2026, and found
+current on December 6, retaining the branch choices required by current LazyVim.
 The scratch file `foo` is intentionally excluded. Editor extensions for VS Code
 are not managed by this repository.
 
@@ -556,9 +556,10 @@ Homebrew casks use current metadata when run,
 so they are less reproducible than Nix packages. Devenv Machines are still
 [experimental](https://devenv.sh/machines/).
 
-The December 5, 2026 refresh updates all Nix inputs, Codex to 0.172.0,
-Claude Code to 2.1.337, Kache to 2.5.0, Linear CLI to 4.0.0, and the available
-CLI/plugin updates.
+The December 6, 2026 refresh updates Home Manager, devenv's modules and the
+vendored agent skills; every other pin was already at upstream's latest. The
+deployed Mac generation includes Codex 0.172.0, Claude Code 2.1.337, `mbx` 2.0.1
+(replacing Kache) and Linear CLI 4.0.0.
 See [the refresh inventory](docs/software-updates.md) for version changes,
 already-current pins, and software updated outside Home Manager.
 `home/claude-code.nix` uses the upstream Claude Code release manifest ahead of
