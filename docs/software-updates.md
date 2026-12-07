@@ -59,8 +59,15 @@ reported it as installed and never upgraded it (3.27.22 → 3.33.23).
 
 `brew upgrade --greedy` also upgraded every outdated formula and cask installed
 outside the `Brewfile`, including the shadowed `claude-code` (2.1.332) and
-`codex` (0.174.0) casks. The `tailscale-app` upgrade needs `sudo` for its
-installer and must be run from an interactive terminal.
+`codex` (0.174.0) casks. Formulae from the untrusted `fluxcd/tap`,
+`kunobi-ninja/kunobi` and `schpet/tap` taps were trusted individually with
+`brew trust --formula` and upgraded: flux 2.10.1, kache 2.5.1 (unused since
+`mbx` replaced it) and Linear CLI 4.0.0 (shadowed by the Nix copy).
+
+`tailscale-app` runs a package installer through `sudo`, so it fails without a
+terminal. It replaced the standalone Tailscale 1.104.4 with 1.106.4. After this
+refresh, `brew bundle check` reports every `Brewfile` dependency satisfied and
+`brew outdated --greedy` is empty.
 
 ## Native Software
 
