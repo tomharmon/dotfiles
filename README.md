@@ -40,9 +40,10 @@ existing machine. Nix describes the personal environment, not the host OS.
    ```
 
 The `Brewfile` lists Obsidian, Spotify, Element Desktop (Matrix), ChatGPT,
-Claude Desktop, Ghostty, 1Password, Cursor, Visual Studio Code, Tailscale,
-Docker Desktop, Firefox, Google Chrome, Zed, Figma, Signal, Herdr, and
-[Hex](https://github.com/anomalyco/hex) for local voice dictation. The
+Claude Desktop, Ghostty, 1Password, Grok Build (formerly Cursor), Visual Studio Code, Tailscale,
+Docker Desktop, Firefox, Google Chrome, Zed, Figma, Signal, Herdr,
+[Hex](https://github.com/anomalyco/hex) for local voice dictation, and
+[Spaceman](https://github.com/anomalyco/spaceman). The
 Herdr terminal CLI is installed through Nix on both platforms.
 The checked-in inventory pins the Herdr plugin
 [`rjyo/herdr-window-title-sync`](https://github.com/rjyo/herdr-window-title-sync)
@@ -457,7 +458,7 @@ herdr-app check "$app_home/mods/paddock"
 
 cp -n config/herdr-app/main-paddock.json "$app_home/layouts/"
 git clone https://github.com/tomharmon/herdr-reviewer.git "$HOME/code/herdr-reviewer"
-git -C "$HOME/code/herdr-reviewer" switch --detach 697fb1a41dc4b18863e5f98afbc302db9e2deab3
+git -C "$HOME/code/herdr-reviewer" switch --detach bdf044fdc4f33b15181aab0044f4d3660e3fe4b7
 "$HOME/code/herdr-reviewer/scripts/install.sh" --no-layout
 herdr-app do layout.switch '{"name":"main-paddock"}'
 ```
@@ -556,10 +557,10 @@ Homebrew casks use current metadata when run,
 so they are less reproducible than Nix packages. Devenv Machines are still
 [experimental](https://devenv.sh/machines/).
 
-The December 6, 2026 refresh updates Home Manager, devenv's modules and the
-vendored agent skills; every other pin was already at upstream's latest. The
+The December 7, 2026 refresh updates Home Manager, one vendored skill source
+and SchemaStore.nvim; every other pin was already at upstream's latest. The
 deployed Mac generation includes Codex 0.172.0, Claude Code 2.1.337, `mbx` 2.0.1
-(replacing Kache) and Linear CLI 4.0.0.
+and Linear CLI 4.0.0.
 See [the refresh inventory](docs/software-updates.md) for version changes,
 already-current pins, and software updated outside Home Manager.
 `home/claude-code.nix` uses the upstream Claude Code release manifest ahead of
