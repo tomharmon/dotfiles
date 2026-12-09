@@ -19,6 +19,7 @@ in
   plugins = import ./plugins-home.nix args;
   codex = import ./codex-home.nix args;
   claude = import ./claude-home.nix args;
+  antigravity = import ./antigravity-home.nix args;
   mbx = import ./mbx.nix { inherit pkgs; };
   linear = import ./linear-cli.nix { inherit pkgs; };
   earshot = import ./earshot.nix { inherit pkgs; };

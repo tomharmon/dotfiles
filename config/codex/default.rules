@@ -8,9 +8,9 @@ prefix_rule(
 )
 
 prefix_rule(
-    pattern = ["git", ["status", "diff", "log", "show", "rev-parse", "ls-files", "ls-tree", "cat-file", "blame", "shortlog", "describe", "add", "clone", "fetch"]],
+    pattern = ["git", ["status", "diff", "log", "show", "rev-parse", "ls-files", "ls-tree", "cat-file", "blame", "shortlog", "describe", "add", "clone", "fetch", "commit", "branch", "checkout", "switch", "worktree", "pull", "push", "clean"]],
     decision = "allow",
-    justification = "Common repository inspection and local development.",
+    justification = "Common repository inspection, local development, branching, worktrees, commits, cleaning, and pushing.",
 )
 
 # Keep destructive/publication subcommands out of the development allowlist.
@@ -32,9 +32,18 @@ prefix_rule(pattern = ["docker", "buildx", ["build", "bake", "ls", "inspect", "v
 prefix_rule(pattern = ["docker", "context", ["ls", "show", "inspect"]], decision = "allow")
 
 prefix_rule(
-    pattern = ["gh", ["pr", "issue"], ["view", "list", "status", "checks", "diff"]],
+    pattern = ["gh", "pr", ["view", "list", "status", "checks", "diff", "create", "merge", "edit", "comment", "ready", "close", "review"]],
     decision = "allow",
 )
+prefix_rule(
+    pattern = ["gh", "issue", ["view", "list", "status", "checks", "diff"]],
+    decision = "allow",
+)
+prefix_rule(
+    pattern = ["gh", "run", ["list", "view", "watch"]],
+    decision = "allow",
+)
+prefix_rule(pattern = ["gh", "auth", "status"], decision = "allow")
 prefix_rule(pattern = ["gh", "repo", "view"], decision = "allow")
 prefix_rule(pattern = ["systemctl", "--user", ["status", "show", "is-active", "is-enabled"]], decision = "allow")
 
@@ -64,13 +73,13 @@ prefix_rule(
 
 # More restrictive decisions also override any overlapping remembered approvals.
 prefix_rule(
-    pattern = ["git", ["commit", "branch", "push", "pull", "reset", "clean", "restore", "rebase", "checkout", "config", "filter-branch", "filter-repo"]],
+    pattern = ["git", ["reset", "restore", "rebase", "config", "filter-branch", "filter-repo"]],
     decision = "prompt",
-    justification = "Review publishing, history rewrites, discards, and repository configuration.",
+    justification = "Review history rewrites, resets, discards, and repository configuration.",
 )
 prefix_rule(pattern = ["git", "remote"], decision = "prompt")
-prefix_rule(pattern = ["gh", ["auth", "api", "secret", "variable", "release"]], decision = "prompt")
-prefix_rule(pattern = ["gh", "pr", ["create", "merge", "close", "edit", "review"]], decision = "prompt")
+prefix_rule(pattern = ["gh", ["api", "secret", "variable", "release"]], decision = "prompt")
+prefix_rule(pattern = ["gh", "auth", ["login", "logout", "refresh", "setup-git", "switch", "token"]], decision = "prompt")
 prefix_rule(pattern = ["gh", "issue", ["create", "close", "edit", "delete"]], decision = "prompt")
 prefix_rule(pattern = ["cargo", ["publish", "login", "logout", "owner", "install", "uninstall", "clean"]], decision = "prompt")
 prefix_rule(pattern = ["pnpm", ["install", "i", "add", "remove", "update", "publish", "dlx", "-g", "--global"]], decision = "prompt")

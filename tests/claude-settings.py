@@ -43,9 +43,19 @@ assert before == after
 rules = expected["permissions"]
 allow = rules["allow"]
 assert len(allow) == len(set(allow))
-for command in ["git status", "cargo test", "just", "nix build", "devenv test", "pnpm test", "docker build"]:
+for command in [
+    "git status", "git commit", "git branch", "git checkout", "git switch",
+    "git worktree", "git pull", "git push", "git clean",
+    "gh pr view", "gh pr create", "gh pr merge", "gh pr edit", "gh pr comment",
+    "gh pr ready", "gh pr close", "gh pr review",
+    "gh run view", "gh run list", "gh run watch", "gh auth status",
+    "cargo test", "just", "nix build", "devenv test", "pnpm test", "docker build",
+]:
     assert f"Bash({command} *)" in allow
-for command in ["bash", "python3", "rm", "sudo", "git push", "git reset", "pnpm install", "docker system prune"]:
+for command in [
+    "bash", "python3", "rm", "sudo", "git reset", "git rebase",
+    "gh auth token", "gh secret", "pnpm install", "docker system prune",
+]:
     assert f"Bash({command} *)" not in allow
 assert all(rule.startswith("Bash(") and rule.endswith(" *)") for rule in allow)
 assert "Bash(*)" not in allow and "Bash" not in allow

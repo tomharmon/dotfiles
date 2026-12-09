@@ -98,7 +98,8 @@ rather than adding an unsupported wrapper. Figma uses its official web app.
 
 Nix installs the Codex, Claude Code, Cursor Agent, and Antigravity (`agy`) CLIs.
 Antigravity uses the standard `antigravity-cli` package from the locked Nixpkgs;
-its sign-in and local settings remain unmanaged. The 1Password CLI
+Home Manager merges its global command permissions into `~/.gemini/antigravity-cli/settings.json`
+while leaving sign-in and other local settings unmanaged. The 1Password CLI
 is host-managed on Linux: its package installs the required `onepassword-cli`
 group and setgid binary for desktop integration. A plain user-profile Nix copy
 does not provide that privileged setup and must not shadow the native CLI.
@@ -594,6 +595,14 @@ protections. Some broad build-tool approvals are ignored in auto mode. No
 global MCP servers are installed.
 See [the policy and activation notes](docs/claude-permissions.md).
 
+## Antigravity Permissions
+
+Home Manager installs `antigravity-cli` (`agy`) and merges the same shared
+command allowlist (`config/agent-commands.nix`) plus `.env` deny rules into the
+writable `~/.gemini/antigravity-cli/settings.json`, preserving sign-in, model,
+`agentMode`, and other machine-local settings.
+See [the policy and activation notes](docs/antigravity-permissions.md).
+
 ## Agent Skills
 
 This private repository publishes the shared skill collections in
@@ -616,7 +625,7 @@ The isolated tests use the same Nixpkgs and Home Manager revisions as
 `devenv.lock`, without activating any live configuration:
 
 ```sh
-nix --extra-experimental-features 'nix-command flakes' build --impure --no-link --file tests/default.nix fish omarchy ownership docker herdr plugins codex claude mbx earshot
+nix --extra-experimental-features 'nix-command flakes' build --impure --no-link --file tests/default.nix fish omarchy ownership docker herdr plugins codex claude antigravity mbx earshot
 ```
 
 The ownership test checks that generic Linux has no Omarchy adapters, Omarchy

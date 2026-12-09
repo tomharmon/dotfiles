@@ -14,13 +14,13 @@ this module. Syncing skills and plugins from claude.ai is disabled.
 ## Decisions
 
 - New sessions default to `auto`, not `bypassPermissions` or `acceptEdits`.
-- Scoped Bash allow rules cover routine inspection, Git inspection/add/fetch,
+- Scoped Bash allow rules cover routine inspection, Git inspection/branching/worktrees/commits/cleaning/pulling/pushing (including force pushes),
   Cargo development, Just recipes, devenv development, Nix builds/shells,
-  pnpm development scripts, selected Docker development operations, read-only
-  GitHub queries, and user-service inspection. The source file is the complete
-  list and follows the same development-tool preferences as the Codex policy.
+  pnpm development scripts, selected Docker development operations, GitHub PR lifecycle (`view`, `list`, `status`, `checks`, `diff`, `create`, `merge`, `edit`, `comment`, `ready`, `close`, `review`),
+  read-only GitHub issue/repo/run/auth-status queries, and user-service inspection. The shared command list (`config/agent-commands.nix`) is the complete
+  list and follows the same development-tool preferences as the Codex and Antigravity policies.
 - Direct Bash/Python/other interpreters, deletion, privilege escalation,
-  credential operations, package installation, publication, Git history changes,
+  credential operations, package installation, publication, Git resets/rebases/config changes,
   deployments, and Docker teardown have no allow rule. Auto mode evaluates them
   using its built-in classifier policy. A denial can require a more specific
   request or manual approval; this is not a promise to approve every command.

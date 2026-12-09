@@ -31,27 +31,26 @@ arguments, project paths, or tokens were imported into dotfiles.
 | Category | Decision |
 | --- | --- |
 | Local inspection (`ls`, `cat`, `head`, `tail`, `wc`, `stat`, disk/system info) | Auto-allow |
-| Git inspection, `add`, `clone`, `fetch` | Auto-allow |
+| Git inspection, `add`, `clone`, `fetch`, `commit`, `branch`, `checkout`, `switch`, `worktree`, `pull`, `push` (including force), and `clean` | Auto-allow |
 | Common Cargo build/check/test/run/format/dependency commands | Auto-allow |
 | All Just recipes | Auto-allow |
 | devenv build/shell/test/tasks and routine project commands | Auto-allow |
 | Nix build/eval/develop/shell/run/flake and routine queries | Auto-allow |
 | pnpm run/exec/build/test/lint and routine query commands | Auto-allow |
 | Docker inspection/build/run/exec/pull, common Compose and Buildx commands | Auto-allow |
-| GitHub PR/issue inspection and user-service status queries | Auto-allow |
+| GitHub PR lifecycle (`view`, `list`, `status`, `checks`, `diff`, `create`, `merge`, `edit`, `comment`, `ready`, `close`, `review`), read-only issue/repo/run/`auth status` queries, and user-service status queries | Auto-allow |
 | Direct shells, Python, Node/Bun/Deno, and other interpreters | Auto-review |
 | `rm`, `rmdir`, `unlink`, overwriting/disk tools | Auto-review |
 | Privilege elevation, executable wrappers, network transfers, credential tools, host/package managers | Auto-review |
-| Git commits/branch operations/publishing/discards/history rewrites/configuration and GitHub mutations | Auto-review |
+| Git resets/restores/rebases/history rewrites/configuration/remotes and non-PR GitHub mutations/credentials (`auth login/token`, `api`, `secret`, `variable`, `release`, issue mutations) | Auto-review |
 | Cargo publishing/global installs, pnpm dependency installs/updates/publishing/dlx, Nix profile/copy/delete, machine deployment | Auto-review |
 | Docker deletion/pruning/stopping/restarting and Compose teardown | Auto-review |
 | Unlisted tools and argument shapes | Normal sandbox/approval fallback, not blanket allow |
 
 No additional hard-block list is imposed. Auto-review uses Codex's default
 reviewer policy and can deny an action based on its risk and authorization.
-Git commits/branches and pnpm dependency installs are reviewed as whole command
-families: prefix rules cannot reliably distinguish trailing flags such as
-`git commit -m message --amend` or `pnpm install --global package`.
+pnpm dependency installs are reviewed as a whole command family: prefix rules
+cannot reliably distinguish trailing flags such as `pnpm install --global package`.
 
 `prompt` rules also apply to matching commands inside the sandbox. Unlisted
 commands that already fit inside the sandbox can still run without review.

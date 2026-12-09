@@ -4,7 +4,7 @@ let
   mbx = pkgs.callPackage ./mbx.nix { };
 in
 {
-  imports = [ ./fish.nix ./git.nix ./tools.nix ./ssh.nix ./plugins.nix ./codex.nix ./claude.nix ];
+  imports = [ ./fish.nix ./git.nix ./tools.nix ./ssh.nix ./plugins.nix ./codex.nix ./claude.nix ./antigravity.nix ];
 
   home.stateVersion = "26.05";
 
@@ -40,7 +40,6 @@ in
 
   home.packages = (with pkgs; [
     ansible # Run Ansible playbooks (ansible-playbook).
-    antigravity-cli # Google's terminal coding agent (agy).
     cursor-cli
     bottom # Terminal system monitor.
     bun # JavaScript runtime and package manager.
