@@ -38,14 +38,14 @@ in
   # TLA+ model checker (TLC-compatible, no Java). Its skill is vendored in agent-skills/.
   everystate = crate {
     pname = "everystate";
-    version = "0.4.6";
-    hash = "sha256-ZAtRZtgwGlHAirz+y7QiSESCLKHGnjjqMEQ95eKfXho=";
+    version = "0.4.11";
+    hash = "sha256-+v7Mg/+yo5/jtEE+ursDCW1kCVT3kjxLDHuBq1tU6uI=";
   };
 
   omnidiff = crate {
     pname = "omnidiff";
-    version = "0.6.0";
-    hash = "sha256-zzmGwSvwZiLaXjVTlRpRY8+4HVG0jqVAouyNfzmfYE8=";
+    version = "0.7.0";
+    hash = "sha256-mTVwvs88fs1uzqSsBKT4Zjckb2X+V+1ceApd8tswKqQ=";
     nativeBuildInputs = [ pkgs.pkg-config ];
     buildInputs = [ pkgs.oniguruma ];
   };

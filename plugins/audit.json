@@ -3,11 +3,11 @@
   "neovim": { "inventory": "config/nvim/lazy-lock.json", "extras": "config/nvim/lazyvim.json" },
   "herdr": { "inventory": "plugins/herdr.lock.json" },
   "fish": { "inventory": "plugins/fish.json", "fisherInstalledPlugins": [], "hostManaged": ["Omarchy fzf.fish"] },
-  "agentsync": { "version": "1.53.2", "inventory": ".claude-plugin/marketplace.json", "scope": "Project-local only; no global skill installation" },
+  "agentsync": { "version": "1.54.0", "inventory": ".claude-plugin/marketplace.json", "scope": "Project-local only; no global skill installation" },
   "claude": {
     "portable": [],
     "projectSkills": ["harmonious/shared", "harmonious/mattpocock"],
-    "native": [{ "name": "chrome-devtools-mcp", "version": "1.15.0", "revision": "73a2583e5c78860e73e3ec23f30a75463643a307" }],
+    "native": [{ "name": "chrome-devtools-mcp", "version": "1.16.0", "revision": "8c6159ed34145b0010343e89996c508dbfbdabec" }],
     "inventory": "plugins/claude/.claude-plugin/marketplace.json"
   },
   "vscode": { "hostManaged": [{ "id": "enkia.tokyo-night", "version": "1.1.2", "reason": "Omarchy theme integration" }], "personalExtensions": [] },

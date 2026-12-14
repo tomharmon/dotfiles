@@ -1,6 +1,6 @@
 { pkgs }:
 let
-  version = "2.1.337";
+  version = "2.1.346";
 in
 if pkgs.lib.versionAtLeast pkgs.claude-code.version version then
   pkgs.claude-code
@@ -12,11 +12,11 @@ else
       platforms = {
         darwin-arm64 = {
           binary = "claude.zst";
-          checksum = "84368621dcb97a94a811160bd2b00dbe890f14e96251c51d115d9a15e3655eea";
+          checksum = "c9458c623c8ed12e01f97fd75e7bacb5e401a624b7da2ede0c346e44d30541a3";
         };
         linux-x64 = {
           binary = "claude.zst";
-          checksum = "ed9c665a03a0c26f0fb42e8b7a1d50772ed0f38bebcbecaf15960b54e5f5c3ca";
+          checksum = "1f7663578db0a763a9cc295f4176fdcf9c680c019345f4925a77e35f43a3553e";
         };
       };
     };

@@ -3,18 +3,18 @@ let
   archives = {
     x86_64-linux = {
       platform = "x86_64-unknown-linux-musl";
-      sha256 = "8de319217cc1797262b59f84a60d661b0621f540d9dab1695a06783717ffa4af";
+      sha256 = "1956f5d9a5952d52f72c27d53992d6bc8d6e665155a41ba34def590b1961299a";
     };
     aarch64-darwin = {
       platform = "aarch64-apple-darwin";
-      sha256 = "ef72f00ec7700503e2eae6f4b4d5afe529715af6256c03eec1fe82226c62171a";
+      sha256 = "21dbe41da183ee4c24067c96f6ef3940db759be5cee61651121e2310752fdddf";
     };
   };
   archive = archives.${stdenvNoCC.hostPlatform.system};
 in
 stdenvNoCC.mkDerivation rec {
   pname = "agentsync";
-  version = "1.53.2";
+  version = "1.54.0";
   src = fetchurl {
     url = "https://github.com/dallay/agentsync/releases/download/v${version}/agentsync-${version}-${archive.platform}.tar.gz";
     inherit (archive) sha256;

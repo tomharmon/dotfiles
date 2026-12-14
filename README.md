@@ -160,12 +160,12 @@ The official Cloudflare CLI (`cf`, also available as `cloudflare`) is installed
 on both platforms. Sign in with `cf auth login`; credentials stay machine-local.
 
 The [Linear CLI](https://github.com/schpet/linear-cli) (`linear`) is pinned to
-4.0.0 in `home/linear-cli.nix` using hash-checked upstream binaries on both
+4.1.0 in `home/linear-cli.nix` using hash-checked upstream binaries on both
 platforms. Run `linear auth login`, then `linear config` inside each project.
 API keys and workspace settings stay machine-local.
 
 The [OpenVector](https://github.com/Microck/openvector) CLI (`openvector`) is
-pinned to 0.1.8 in `home/openvector.nix`, using the hash-checked native binary
+pinned to 0.2.0 in `home/openvector.nix`, using the hash-checked native binary
 from the npm package. The desktop app has no Homebrew cask; download its DMG
 from GitHub releases if needed.
 
@@ -510,8 +510,7 @@ documentation.
 ## Neovim configuration
 
 The checked-in Neovim settings retain the migrated Mac setup. The plugin
-snapshot was refreshed with Lazy's updater on December 5, 2026, and found
-current on December 6, retaining the branch choices required by current LazyVim.
+snapshot was refreshed with Lazy's updater on December 13, 2026, retaining the branch choices required by current LazyVim.
 The scratch file `foo` is intentionally excluded. Editor extensions for VS Code
 are not managed by this repository.
 
@@ -543,7 +542,7 @@ nvim --headless -u NONE -i NONE -l tests/neovim-state.lua
 The shared CLI inventory lives in `home/common.nix`. It includes the retained
 Cargo tools available from Nixpkgs; `xan` replaces the removed `xsv` package,
 and `eza` replaces `exa`. Rust tools unavailable or too old in the pinned Nixpkgs,
-including OmniDiff 0.6.0, are pinned in
+including OmniDiff 0.7.0, are pinned in
 `home/cargo-packages.nix`, using their upstream lockfiles. No Cargo
 install script runs during activation. After deployment, run `rustup default
 stable` if you need a Rust toolchain.
@@ -558,10 +557,9 @@ Homebrew casks use current metadata when run,
 so they are less reproducible than Nix packages. Devenv Machines are still
 [experimental](https://devenv.sh/machines/).
 
-The December 7, 2026 refresh updates Home Manager, one vendored skill source
-and SchemaStore.nvim; every other pin was already at upstream's latest. The
-deployed Mac generation includes Codex 0.172.0, Claude Code 2.1.337, `mbx` 2.0.1
-and Linear CLI 4.0.0.
+The December 13, 2026 refresh updates every Nix input, seven explicit pins, 14
+Neovim plugins and both vendored skill sources. The deployed Omarchy generation
+includes Codex 0.175.0, Claude Code 2.1.346, `mbx` 2.0.1 and Linear CLI 4.1.0.
 See [the refresh inventory](docs/software-updates.md) for version changes,
 already-current pins, and software updated outside Home Manager.
 `home/claude-code.nix` uses the upstream Claude Code release manifest ahead of

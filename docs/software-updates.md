@@ -1,89 +1,88 @@
-# Software Refresh: December 7, 2026
+# Software Refresh: December 13, 2026
 
-Every pin in this repository was checked against upstream again. Only Home
-Manager, one vendored skill source and one Neovim plugin had moved since the
-[December 6 refresh](#december-6-refresh). The macOS generation was built and
-deployed, and Homebrew apps and formulae were upgraded.
+Every pin in this repository was checked against upstream. Seven explicit pins,
+every Nix input, both vendored agent skill sources and 14 Neovim plugins had
+moved. The Omarchy generation was built, tested and deployed on this
+x86_64-linux machine.
 
 ## Nix Inputs
 
-`devenv update` moved one input:
+`devenv update` moved every input:
 
 | Input | Previous | Refreshed |
 | --- | --- | --- |
-| Home Manager | `f06f91ad43ac` | `b477e688fdb2` |
+| Nixpkgs (both inputs) | `0239e8531fa8` | `5845f98838c9` |
+| Home Manager | `b477e688fdb2` | `e07373d29120` |
+| devenv modules | `6987ab285f04` | `228d42243057` |
 
-Both Nixpkgs inputs stay at `0239e8531fa85b5e6c75eb4bac462c20a9aae230`, still
-the head of `nixpkgs-unstable`, and devenv's modules stay at `6987ab285f04`.
-`nix store diff-closures` shows no package version changes in the deployed Mac
-generation.
+Notable Nixpkgs moves in the deployed Omarchy generation: Codex 0.172.0 →
+0.175.0, Antigravity CLI (`agy`) 1.5.21 → 1.5.29, Neovim 0.12.6 → 0.12.7, Docker
+29.9.3 → 29.10.1 (rootless `docker.service` restarted during activation),
+rootlesskit 2.3.6 → 3.4.0, Bun 1.4.4 → 1.4.5, k9s 0.51.0 → 0.60.0 and flyctl
+0.5.5 → 0.5.28. `nix store diff-closures` lists the rest.
 
 ## Explicit Pins
 
-All of these match upstream's newest release or ref and were left unchanged:
+| Software | Previous | Refreshed | Source checked |
+| --- | --- | --- | --- |
+| Claude Code | 2.1.337 | 2.1.346 | Vendor `latest` channel |
+| Linear CLI | 4.0.0 | 4.1.0 | GitHub release |
+| AgentSync | 1.53.2 | 1.54.0 | GitHub release |
+| OpenVector | 0.1.8 | 0.2.0 | npm `latest` |
+| everystate | 0.4.6 | 0.4.11 | crates.io |
+| OmniDiff | 0.6.0 | 0.7.0 | crates.io |
+| Chrome DevTools MCP (Claude plugin) | 1.15.0 (`73a2583`) | 1.16.0 (`8c6159e`) | GitHub release |
 
-| Software | Pin | Source checked |
-| --- | --- | --- |
-| Claude Code | 2.1.337 | Vendor `latest` channel |
-| mbx | 2.0.1 | GitHub release |
-| Linear CLI | 4.0.0 | GitHub release |
-| AgentSync | 1.53.2 | GitHub release |
-| OpenVector | 0.1.8 | npm `latest` |
-| earshot | 1.0.0 | GitHub release |
-| Chrome DevTools MCP (Claude plugin) | 1.15.0 (`73a2583`) | GitHub release |
-| Fisher | 4.4.8 | GitHub release |
-| cocomo, paperclip, deslop-please, everystate, OmniDiff, zeitgrep | 0.11.5, 0.9.7, 0.2.0, 0.4.6, 0.6.0, 0.8.0 | crates.io |
-| libninja, rusty-script | `6e94701`, `64ced31` | Default branch heads |
-| Herdr Window Title Sync | `b07f114` | `main` |
+The Claude Code checksums are of the compressed `claude.zst` downloads, not the
+manifest's checksums of the uncompressed binary.
 
-The Neovim updater ran in a scratch XDG home and moved one of the 42 entries in
-`config/nvim/lazy-lock.json`: SchemaStore.nvim `49f52ca` → `29a31ff`.
+These already matched upstream and were left unchanged: mbx 2.0.1, earshot
+1.0.0, Fisher 4.4.8, cocomo 0.11.5, paperclip 0.9.7, deslop-please 0.2.0,
+zeitgrep 0.8.0, libninja `6e94701`, rusty-script `64ced31` and Herdr Window
+Title Sync `b07f114`.
+
+## Neovim Plugins
+
+`dotfiles-nvim-plugins upgrade` moved 14 of the 42 entries in
+`config/nvim/lazy-lock.json`, including LazyVim, nvim-lspconfig, nvim-treesitter,
+snacks.nvim, tokyonight.nvim and SchemaStore.nvim. After deployment,
+`dotfiles-nvim-plugins reconcile` restored the pins and `check` passed.
 
 ## Vendored Agent Skills
 
 `python3 agent-skills/scripts/vendor.py` moved mattpocock/skills from
-`3e16bfae7f88` to `3744ea927a04`; mattzcarey/everystate stays at
-`3217e0c9e1c1`. The only change is a wording edit in
-`setup-matt-pocock-skills`.
-
-## Homebrew
-
-The `Brewfile` adds [Spaceman](https://github.com/anomalyco/spaceman) from
-`anomalyco/tap`. Homebrew now refuses to load casks from untrusted third-party
-taps, so run `brew trust anomalyco/tap` before `brew bundle` (Hex and Spaceman
-both come from it).
-
-Homebrew renamed the `cursor` cask to `grok-build-app`, and the app to
-Grok Build. The `Brewfile` uses the new name; under the old one, `brew bundle`
-reported it as installed and never upgraded it (3.27.22 → 3.33.23).
-
-`brew upgrade --greedy` also upgraded every outdated formula and cask installed
-outside the `Brewfile`, including the shadowed `claude-code` (2.1.332) and
-`codex` (0.174.0) casks. The `tailscale-app` upgrade needs `sudo` for its
-installer and must be run from an interactive terminal.
+`3744ea927a04` to `dc4eb4d7e5e8` and mattzcarey/everystate from `3217e0c9e1c1`
+to `1ec8c4dfbbce`: wording edits in `grilling`, `setup-matt-pocock-skills`,
+`tdd` and `formal-verification`.
 
 ## Native Software
 
-`Brewfile` and the Linux package manifests have no version pins, and their
-native update commands always select current packages. Desktop apps, host
-services, app-managed extensions, Rust toolchains, project dependencies and
-Mason-installed language tools are not upgraded by a source refresh. See
-[Linux desktop updates](linux-desktop.md) and the main README.
+Not touched: `Brewfile` apps (macOS only), packages from
+`packages/arch-desktop*.txt` and `packages/omarchy-shell.txt` (update them through
+pacman/AUR, see [Linux desktop updates](linux-desktop.md)),
+Rust toolchains, project dependencies and Mason-installed language tools.
 
 ## Validation
 
-On this aarch64-darwin machine:
+On this x86_64-linux Omarchy machine:
 
-- The macOS Home Manager generation built and was deployed.
-- These isolated checks passed: Fish, SSH, Omarchy, Herdr, plugins, Codex,
-  Claude, mbx, Linear CLI, earshot and OpenVector.
-- The Neovim state test, the skills drift checker tests and the marketplace
-  tests passed.
-- After deployment, `dotfiles-nvim-plugins reconcile` and `check` and
-  `dotfiles-herdr-plugins check` passed.
+- `devenv build machines.omarchy.build.home-manager` succeeded and
+  `devenv machines deploy omarchy` activated it.
+- `tests/default.nix` passed for fish, omarchy, ownership, docker, herdr,
+  plugins, codex, claude, antigravity, mbx, earshot, linear and openvector.
+- After deployment, `dotfiles-nvim-plugins check` and
+  `dotfiles-herdr-plugins check` passed and the installed binaries report the
+  versions above.
 
-`ownership` and `docker` cannot run on macOS. The generic Linux and Omarchy
-generations were not built, and nothing was deployed to a Linux machine.
+The `mac` and generic `linux` generations were not built.
+
+## December 7 Refresh
+
+Moved Home Manager, one vendored skill source and SchemaStore.nvim, and added
+Spaceman to the `Brewfile`. Homebrew renamed the `cursor` cask to
+`grok-build-app`, and the `Brewfile` uses the new name. Run
+`brew trust anomalyco/tap` before `brew bundle` (Hex and Spaceman both come
+from it). See the git history of this file for the full record.
 
 ## December 6 Refresh
 
